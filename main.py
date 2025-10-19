@@ -10,7 +10,7 @@ tiles = ['path', 'wall']
 
 # Maze 2D array
 maze = [
-    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 0, 1, 1],
     [1, 0, 1, 0, 1, 0, 0, 0],
     [0, 0, 0, 0, 1, 0, 1, 0],
     [0, 1, 1, 0, 1, 0, 1, 0],
@@ -19,6 +19,10 @@ maze = [
     [1, 1, 1, 0, 1, 0, 0, 1],
     [1, 1, 1, 0, 0, 0, 1, 1]
 ]
+
+# Lists for collision detection
+witches_pos = [(1,3),(7,3),(7,5),(6,6)]
+treats_pos = [(4,7),(3,0),(5,1),(2,2),(2,3),(3,3),(5,3),(5,5),(5,6),(4,7),(2,7),(4,5),(3,5),(3,5),(2,5),(1,5)]
 
 # ----- Audio -----
 move_audio = tone.create('C5', 0.2)
@@ -41,21 +45,16 @@ def witch_audio_play():
 # ----- Sprites -----
 player = Actor("dog", anchor=(0,0), pos=(1*TILE_SIZE,1*TILE_SIZE))
 
-witch1 = Actor("witch", anchor=(0,0), pos=(3*TILE_SIZE,3*TILE_SIZE))
-witch2 = Actor("witch", anchor=(0,0), pos=(4*TILE_SIZE,5*TILE_SIZE))
-witch3 = Actor("witch", anchor=(0,0), pos=(5*TILE_SIZE,3*TILE_SIZE))
+witches = []
+for row, col in witches_pos:
+    witches.append(Actor("witch", anchor=(0,0), pos=(col*TILE_SIZE, row*TILE_SIZE)))
 
-treat1 = Actor("treat", anchor=(0,0), pos=(1*TILE_SIZE,4*TILE_SIZE))
-treat2 = Actor("treat", anchor=(0,0), pos=(7*TILE_SIZE,4*TILE_SIZE))
-treat3 = Actor("treat", anchor=(0,0), pos=(3*TILE_SIZE,7*TILE_SIZE))
 
-goal = Actor("goal", anchor=(0,0), pos=(5*TILE_SIZE,1*TILE_SIZE))
+treats = []
+for row, col in treats_pos:
+    treats.append(Actor("treat", anchor=(0,0), pos=(col*TILE_SIZE, row*TILE_SIZE)))
 
-# Lists for collision
-witches = [witch1, witch2, witch3]
-witches_pos = [(3,3),(5,4),(3,5)]
-treats = [treat1, treat2, treat3]
-treats_pos = [(4,1),(7,3),(4,7)]
+goal = Actor("goal", anchor=(0,0), pos=(5*TILE_SIZE,0*TILE_SIZE))
 
 goal_reached = False
 
